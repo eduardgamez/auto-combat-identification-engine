@@ -3,7 +3,10 @@ import numpy as np
 import random
 import os
 
-def generate_tactical_dataset(n_samples=10000):
+def generate_tactical_dataset(n_samples, output_path, seed):
+    # Fixed seed so the results are reproducible
+    random.seed(seed)
+    np.random.seed(seed)
     data = []
     
     # Object types and their logical profiles
@@ -59,11 +62,10 @@ def generate_tactical_dataset(n_samples=10000):
     columns = ['Radar_Signature', 'IFF_Response', 'Flight_Profile', 'Allied_Proximity', 'Target_Friend']
     df = pd.DataFrame(data, columns=columns)
     
-    script_dir = os.path.dirname(os.path.abspath(__file__))
-    output_path = os.path.join(script_dir, 'dataset.csv')
     df.to_csv(output_path, index=False)
     
-    print(f"Dataset generated with {n_samples} records.")
+    print(f"Dataset generated with {n_samples} records at: {output_path}")
 
 if __name__ == "__main__":
-    generate_tactical_dataset()
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    generate_tactical_dataset(10000, os.path.join(script_dir, 'dataset.csv'), seed=42)

@@ -9,7 +9,8 @@ sys.path.append(root_dir)
 from scripts.functions import sort_attributes, build_tree, predict_case
 
 # 1. Load data
-train, test = pd.read_csv('dataset/dataset.csv'), pd.read_csv('test/test_cases.csv')
+train = pd.read_csv(os.path.join(root_dir, 'dataset', 'dataset.csv'))
+test = pd.read_csv(os.path.join(root_dir, 'test', 'test_cases.csv'))
 target = train.columns[-1]
 
 # 2. Train the tree

@@ -3,13 +3,14 @@ import os
 import pandas as pd
 
 # Add the root directory to the path to import from scripts/
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+root_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.append(root_dir)
 from scripts.functions import sort_attributes, build_tree, predict_case
 
 def main():
     print("1. Loading datasets...")
-    train_df = pd.read_csv('dataset/dataset.csv')
-    test_df = pd.read_csv('test/test_cases.csv')
+    train_df = pd.read_csv(os.path.join(root_dir, 'dataset', 'dataset.csv'))
+    test_df = pd.read_csv(os.path.join(root_dir, 'test', 'test_cases.csv'))
     
     print("2. Calculating entropy and sorting attributes...")
     sorted_attrs = sort_attributes(train_df)
